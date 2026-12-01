@@ -136,6 +136,11 @@ the sync issue naming the header.
    Then run `python3 -I scripts/sync_folders.py /home/ian/Documents/code/job-hunt/jobs/.api/rows.json`.
    It moves `moved` entries to `jobs/applied/` or `jobs/rejected/` and folders of deleted rows to
    `jobs/finished/`; it renames a folder only when its company or position text changed (never for a moved row).
+   **rows.json must always list every row that has a ticket, never only the changed ones:** the script reads
+   a ticket missing from the file as a deleted row. Run it once per sync; never re-run it with a shorter file
+   (2026-12-01: a second run with three entries moved 37 live folders to `jobs/finished/`). If the output has
+   `error` / `refused_finished`, your file was incomplete: rebuild it from the full sheet and run again.
+   Folders listed under `restored` came back out of `jobs/finished/` because their row exists.
    Also, for rows with a ticket whose folder has `posting.json`: fill empty `[Location]`, `[Languages]`,
    `[Work mode]` cells from it (only empty ones here, only in `<tab>`; corrections happen at the Fit Scorer handoff).
    If a ticket's row was deleted (in none of the three tabs) and its issue is still open, set the issue
