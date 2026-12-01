@@ -31,7 +31,10 @@ the sync issue naming the header.
    row 4) is a new open job for the normal pipeline.
 2. Ensure the agent headers exist in the header row (exact text from SHEET.md).
 3. **Candidates:** rows where `[URL]` holds an `http` URL, `[Agent: Ticket]` is empty, and
-   `[Date Applied]` is empty. Skip rows whose URL already has an issue
+   `[Date Applied]` is empty. **A ticket that is not a real issue counts as empty:** if `[Agent: Ticket]`
+   holds anything that `scripts/pc.sh GET /api/issues/<ticket>` does not return (e.g. the invented
+   `JOB-W4`..`JOB-W31` of 2026-11-30), clear that row's `[Agent: Ticket]`, `[Agent: Stage]` and
+   `[Agent: Updated]` and treat it as a candidate. Skip rows whose URL already has an issue
    (`scripts/pc.sh GET "/api/companies/<companyId>/issues?q=<url-without-query-string>"`), so nothing
    is ever opened twice. If a URL appears in two rows, take the first and mention it in the sync summary.
    **Red rows are off limits:** the candidate marks jobs they do not want by colouring the `[Company]` or
@@ -81,6 +84,9 @@ the sync issue naming the header.
    - create `jobs/<name>/.api/` (mkdir, absolute path), then write the issue identifier into
      `jobs/<name>/.ticket` (Write tool, content e.g. `JOB-18`).
    - write `[Agent: Ticket]` = identifier, `[Agent: Stage]` = `queued`, `[Agent: Updated]` = today to the row.
+     Only ever write an identifier the API returned when you created the issue in this run. A row that
+     waits for the throttle gets **no** ticket, no stage and no placeholder: its agent columns stay empty
+     (2026-11-30: 28 waiting rows were marked `queued` with invented tickets and looked in progress for days).
 6. **Sort the sheet by Fit** (the candidate's rule; job folders keep their names, row numbers change).
    **Never skip this step, and never reuse old keys.** It runs on every sync, daily check and full refresh,
    even when this run opened no issue and you think nothing changed: the Fit Scorer writes scores between

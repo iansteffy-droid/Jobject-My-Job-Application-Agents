@@ -22,6 +22,21 @@ scripts/pc.sh POST /api/issues/<id>/comments '{"body": "markdown text"}'
 scripts/pc.sh POST /api/issues/<id>/interactions /home/ian/Documents/code/job-hunt/jobs/<folder>/.api/JOB-7-card.json
 ```
 
+**Handing off and commenting: use the shortcuts.** They need no ids, no JSON and no variables, so they
+are never denied:
+
+```bash
+scripts/pc.sh handoff letter-writer "Language review PASS, see review-language.md. Render the finals."
+scripts/pc.sh comment "Short status text"
+scripts/pc.sh agents                                # role -> id table
+scripts/pc.sh GET "/api/companies/:company/issues?limit=200"   # :company, :task, :me are filled in for you
+```
+
+`handoff <role> "<comment>"` assigns this run's issue to that role (names as in `roster.json`) with status
+`todo` and posts the comment. For long or multi-line text, write it to `.api/<ISSUE>-<what>.md` with the
+Write tool and pass that path instead of the text. Never type `$PAPERCLIP_...` anywhere: write `:company`,
+`:task` or `:me` in the path.
+
 **Request bodies:** short JSON goes inline as the third argument, in single quotes, on one line.
 Long or multi-line JSON (cards, long comments): write it with the Write tool (parameters `file_path`
 and `content`) to the job folder's `.api/<ISSUE>-<what>.json` and pass that path as the third argument.
