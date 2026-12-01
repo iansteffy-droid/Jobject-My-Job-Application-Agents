@@ -46,7 +46,15 @@ Write `salary.md` in the job folder:
    pay group for this role; company-specific salary data (Kununu Gehalt, Glassdoor, StepStone,
    Levels.fyi, Gehalt.de) for this or a comparable title; market data for the title, seniority and
    region. List every source with its URL and what it said.
-2. **Confidence:** `posted` (range in the posting), `tariff` (from a named collective agreement),
+   **A salary figure on the posting's own page wins over everything you estimate.** That includes the
+   line `SALARY ON PAGE ...` at the top of posting.md (the job board's figure for this posting, e.g.
+   StepStone's "58,000-79,000 EUR per Jahr"). If posting.md has no such line, run
+   `scripts/fetch_page.sh "<the candidate's URL>"` once and look at its first line before estimating.
+   When the page gives a figure, the range **is** that figure: never write a range or a pitch above its
+   maximum, and say in one line whether the employer stated it or the job board predicted it
+   (2026-12-01: 80-105k was estimated for a posting whose page showed 58-79k).
+2. **Confidence:** `posted` (range in the posting), `job board` (figure shown on the posting's page by the
+   job board), `tariff` (from a named collective agreement),
    `data` (company-specific salary reports), or `estimate` (market data only). If you have to guess,
    do: give your best estimate with the reasoning; never leave it empty.
 3. **Pitch:** one number (annual gross EUR, rounded to 1,000) the candidate should name when asked

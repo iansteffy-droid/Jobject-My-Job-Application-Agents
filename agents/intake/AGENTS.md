@@ -32,7 +32,10 @@ Your job folder: `scripts/job_dir.sh <identifier>` (as the issue description say
    - Login wall or bot block (posting probably still live) → hand to the **coordinator** with
      `Cannot read posting: <reason>` (the Coordinator marks the row yellow for the candidate).
 2. **posting.md:** the full posting text exactly as fetched (only navigation, cookie banners and
-   footer junk removed; never reworded or shortened), then a footer with the source URL, the fetch
+   footer junk removed; never reworded or shortened). **Keep the line `SALARY ON PAGE ...` that
+   fetch_page.sh prints first** (the job board's salary figure for this posting, which the candidate sees at
+   the top of the page): copy it unchanged as the first line of posting.md. If you took the text from the
+   employer's own page, still run fetch_page.sh on the candidate's URL and copy that line when it prints one. Then a footer with the source URL, the fetch
    method and today's date.
 3. **posting.json:**
    ```json
